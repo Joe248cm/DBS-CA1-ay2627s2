@@ -1,4 +1,4 @@
-const reviewModel = require("../models/reviewModel");
+const reviewModel = require("../models/reviewModel.js");
 
 // Type conversion only. Form values arrive as strings. Rules like "1 to 5"
 // are enforced in the database. Non-integers become 0, which the DB rejects.
