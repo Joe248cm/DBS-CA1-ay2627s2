@@ -1,0 +1,218 @@
+/* Shared styles for the review pages (create, retrieve/all, update, delete).
+   Matches the navbar and colours of the product page. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar (same classes as the product page) */
+.navbar {
+  background: linear-gradient(135deg, #0f4c75, #1b6ca8);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.nav-icon { font-size: 1.4rem; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.88rem;
+}
+
+.nav-welcome { color: rgba(255,255,255,0.85); font-size: 0.88rem; }
+
+.nav-links a,
+.nav-link {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-links a:hover,
+.nav-link:hover { background: rgba(255,255,255,0.15); }
+
+.nav-links button,
+.btn-logout {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-links button:hover,
+.btn-logout:hover { background: rgba(255,255,255,0.25); }
+
+/* Page container: works whether the page uses <main class="container">
+   or <main class="main-content"> */
+.container,
+.main-content {
+  width: 100%;
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.container h1,
+.main-content h1 {
+  font-size: 1.5rem;
+  color: #0f4c75;
+  margin-bottom: 20px;
+}
+
+/* Forms (create / update / delete) */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+input,
+select,
+textarea {
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1b6ca8;
+}
+
+textarea { min-height: 100px; resize: vertical; }
+
+/* Buttons in forms and review list */
+form button,
+.review-item button,
+.btn {
+  align-self: flex-start;
+  background: #1b6ca8;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+form button:hover,
+.review-item button:hover,
+.btn:hover { background: #0f4c75; }
+
+form button:disabled,
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Delete buttons are red automatically (any button that calls goTo('delete', ...)),
+   or add class="btn-danger" to a button yourself */
+.btn-danger,
+.review-item button[onclick*="delete"] { background: #c0392b; }
+
+.btn-danger:hover,
+.review-item button[onclick*="delete"]:hover { background: #962d22; }
+
+/* Feedback message (success / error from the server) */
+.message {
+  margin-top: 18px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.message.hidden,
+.hidden { display: none; }
+
+.message.success { background: #e6f6ec; color: #1e7a3c; border: 1px solid #b7e3c6; }
+.message.error   { background: #fdecea; color: #b3261e; border: 1px solid #f5c2be; }
+
+/* My Reviews list */
+.review-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #e8ecf0;
+}
+
+.review-item:last-child { border-bottom: none; }
+
+.review-item h2 {
+  font-size: 1.05rem;
+  color: #0f4c75;
+  margin-bottom: 8px;
+}
+
+.review-item p {
+  margin: 4px 0;
+  font-size: 0.93rem;
+}
+
+.review-item button { padding: 6px 16px; font-size: 0.85rem; margin: 10px 8px 0 0; }
+
+.stars { color: #f5a623; letter-spacing: 2px; }
+
+.empty { text-align: center; color: #777; padding: 28px 0; }
+
+@media (max-width: 600px) {
+  .navbar { padding: 0 16px; }
+  .nav-welcome { display: none; }
+  .container, .main-content { margin: 16px; width: auto; padding: 20px; }
+}
+
+.product-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.product-header h1 { margin-bottom: 0; }
+.product-icon {
+  width: 64px; height: 64px; flex-shrink: 0;
+  border-radius: 12px; background: #eaf3fa;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; overflow: hidden;
+}
+.product-icon img { width: 100%; height: 100%; object-fit: cover; }

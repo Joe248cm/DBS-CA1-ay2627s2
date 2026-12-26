@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Review</title>
+    <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">💧 HydroMax Shop</div>
+        <div class="nav-links">
+            <span>Welcome, <strong id="navUsername">User</strong></span>
+            <a href="/product/retrieve">Products</a>
+            <a href="/review/retrieve/all">My Reviews</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="product-header">
+            <div id="productIcon" class="product-icon">🍶</div>
+            <h1 id="pageTitle">Create Review</h1>
+        </div>
+        <form id="reviewForm">
+            <label>Product Id <input type="number" id="productId" required /></label>
+            <label>Rating
+                <select id="rating">
+                    <option value="">Select rating</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                </select>
+            </label>
+            <label>Review Text <textarea id="reviewText"></textarea></label>
+            <button type="submit">Create</button>
+        </form>
+        <div id="message" class="message hidden"></div>
+    </main>
+
+    <script src="/review/create/script.js"></script>
+</body>
+
+</html>

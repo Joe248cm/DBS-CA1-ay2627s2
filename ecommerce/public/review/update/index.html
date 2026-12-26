@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Update Review</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💧</span>
+      <span>HydroMax Shop</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Update Review</h1>
+
+    <form id="reviewForm">
+      <label>Review Id
+        <input type="number" id="reviewId" />
+      </label>
+
+      <label>Rating
+        <select id="rating">
+          <option value="">Select rating</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+
+      <label>Review Text
+        <textarea id="reviewText"></textarea>
+      </label>
+
+      <p>Leave the rating or the text blank to keep its current value.</p>
+
+      <button type="submit">Update</button>
+    </form>
+
+    <div id="message" class="message hidden"></div>
+  </main>
+
+  <script src="/review/update/script.js"></script>
+</body>
+</html>
