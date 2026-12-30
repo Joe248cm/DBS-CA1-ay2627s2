@@ -42,7 +42,7 @@ BEGIN
     END IF;
 
     -- Must have ordered the product, and the order must be COMPLETED
-    IF NOT EXISTS (
+        IF NOT EXISTS (
         SELECT 1
         FROM sale_order so
         JOIN sale_order_item soi ON soi.sale_order_id = so.id
@@ -50,7 +50,27 @@ BEGIN
           AND soi.product_id = p_product_id
           AND so.status = 'COMPLETED'
     ) THEN
-        RAISE EXCEPTION 'You can only review a product from a completed order.';
+        IF EXISTS (
+            SELECT 1
+            FROM sale_order so
+            JOIN sale_order_item soi ON soi.sale_order_id = so.id
+            WHERE so.member_id = p_member_id
+              AND soi.product_id = p_product_id
+              AND so.status = 'PACKING'
+        ) THEN
+            RAISE EXCEPTION 'Your order for this product is still being packed. You can review it once the order is completed.';
+        ELSIF EXISTS (
+            SELECT 1
+            FROM sale_order so
+            JOIN sale_order_item soi ON soi.sale_order_id = so.id
+            WHERE so.member_id = p_member_id
+              AND soi.product_id = p_product_id
+              AND so.status = 'CANCELLED'
+        ) THEN
+            RAISE EXCEPTION 'Your order for this product was cancelled, so it cannot be reviewed.';
+        ELSE
+            RAISE EXCEPTION 'You have not purchased this product, so you cannot review it.';
+        END IF;
     END IF;
 
     IF EXISTS (
