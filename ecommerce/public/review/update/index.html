@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Update Review</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
+
 <body>
   <nav class="navbar">
     <div class="nav-brand">
@@ -21,16 +23,16 @@
   </nav>
 
   <main class="container">
-    <h1>Update Review</h1>
+    <div class="product-header">
+      <div id="productIcon" class="product-icon">🍶</div>
+      <h1 id="pageTitle">Update Review</h1>
+    </div>
 
     <form id="reviewForm">
-      <label>Review Id
-        <input type="number" id="reviewId" />
-      </label>
+      <input type="hidden" id="reviewId" />
 
       <label>Rating
         <select id="rating">
-          <option value="">Select rating</option>
           <option value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -43,9 +45,10 @@
         <textarea id="reviewText"></textarea>
       </label>
 
-      <p>Leave the rating or the text blank to keep its current value.</p>
-
-      <button type="submit">Update</button>
+      <div class="form-actions">
+        <button type="submit">Update</button>
+        <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+      </div>
     </form>
 
     <div id="message" class="message hidden"></div>
@@ -53,4 +56,5 @@
 
   <script src="/review/update/script.js"></script>
 </body>
+
 </html>

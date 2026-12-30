@@ -9,15 +9,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const username = localStorage.getItem("username") || "User";
     document.getElementById("navUsername").textContent = username;
 
-    // Pre-fill the product when the member came from a product card's "Write a Review" button
     const productId = localStorage.getItem("selectedProductId");
-    if (productId) document.getElementById("productId").value = productId;
+
+    // No product chosen (for example the page was opened by typing the URL),
+    // so send the member to the product page to pick one
+    if (!productId) {
+        window.location.href = "/product/retrieve";
+        return;
+    }
+
+    document.getElementById("productId").value = productId;
     showProduct(productId);
 
-    // Update the title and image if the member types a different product id
-    document.getElementById("productId").addEventListener("change", (e) => showProduct(e.target.value));
+    document
+        .getElementById("reviewForm")
+        .addEventListener("submit", createReview);
 
-    document.getElementById("reviewForm").addEventListener("submit", createReview);
+    // Update the title and image if the member types a different product id
+    document
+        .getElementById("productId")
+        .addEventListener("change", (e) => showProduct(e.target.value));
+
+    document
+        .getElementById("reviewForm")
+        .addEventListener("submit", createReview);
 });
 
 // Shows the product's image and name above the form
@@ -26,7 +41,7 @@ async function showProduct(productId) {
     const title = document.getElementById("pageTitle");
 
     // default state: no product chosen yet, or the lookup failed
-    title.textContent = "Create Review";
+    title.textContent = "Write a review";
     icon.textContent = "🍶";
     if (!productId) return;
 
@@ -34,13 +49,15 @@ async function showProduct(productId) {
         const data = await api(`/api/product/retrieve/${productId}`, "GET");
         if (!data.success) return;
 
-        title.textContent = `Create Review for ${data.product.name}`;
+        title.textContent = `Write a review for ${data.product.name}`;
 
         if (data.product.imageUrl) {
             const img = document.createElement("img");
             img.src = data.product.imageUrl;
             img.alt = data.product.name;
-            img.onerror = () => { icon.textContent = "🍶"; };   // broken link, keep the placeholder
+            img.onerror = () => {
+                icon.textContent = "🍶";
+            }; // broken link, keep the placeholder
             icon.replaceChildren(img);
         }
     } catch (err) {
@@ -66,10 +83,12 @@ async function createReview(e) {
             showMessage(data.message + " Redirecting to your reviews...", "success");
             localStorage.removeItem("selectedProductId");
             localStorage.removeItem("selectedProductName");
-            setTimeout(() => { window.location.href = "/review/retrieve/all"; }, 1200);
-            return;   // leave the button disabled while redirecting
+            setTimeout(() => {
+                window.location.href = "/review/retrieve/all";
+            }, 1200);
+            return; // leave the button disabled while redirecting
         }
-        showMessage(data.message, "error");   // message comes from the database function
+        showMessage(data.message, "error"); // message comes from the database function
     } catch (err) {
         showMessage(err.message, "error");
     }
@@ -100,7 +119,8 @@ async function api(url, method, body) {
         body: body ? JSON.stringify(body) : undefined,
     });
 
-    if (res.status === 401 || res.status === 403) {   // expired or invalid token
+    if (res.status === 401 || res.status === 403) {
+        // expired or invalid token
         localStorage.clear();
         window.location.href = "/auth/login";
         throw new Error("Session expired. Please log in again.");

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Delete Review</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
+
 <body>
   <nav class="navbar">
     <div class="nav-brand">
@@ -21,16 +23,22 @@
   </nav>
 
   <main class="container">
-    <h1>Delete Review</h1>
+    <div class="product-header">
+      <div id="productIcon" class="product-icon">🍶</div>
+      <h1 id="pageTitle">Delete Review</h1>
+    </div>
+
+    <div id="reviewDetails" class="review-item"></div>
 
     <form id="reviewForm">
-      <label>Review Id
-        <input type="number" id="reviewId" />
-      </label>
+      <input type="hidden" id="reviewId" />
 
       <p>Deleting a review also deletes all comments on it.</p>
 
-      <button type="submit" class="btn-danger">Delete</button>
+      <div class="form-actions">
+        <button type="submit" class="btn-danger">Delete</button>
+        <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+      </div>
     </form>
 
     <div id="message" class="message hidden"></div>
@@ -38,4 +46,5 @@
 
   <script src="/review/delete/script.js"></script>
 </body>
+
 </html>
