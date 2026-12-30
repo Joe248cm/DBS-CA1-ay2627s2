@@ -33,6 +33,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document
         .getElementById("reviewForm")
         .addEventListener("submit", createReview);
+    document.getElementById("cancelBtn").addEventListener("click", () => {
+        localStorage.removeItem("selectedReviewId");
+        window.location.href = "/review/retrieve/all";
+    });
 });
 
 // Shows the product's image and name above the form
