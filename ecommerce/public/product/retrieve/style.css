@@ -319,3 +319,46 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+
+/* ---------- single product view ---------- */
+.btn-view {
+  display: block; width: 100%; margin-top: 8px; padding: 9px;
+  text-align: center; text-decoration: none;
+  border: 1.5px solid #1b6ca8; border-radius: 8px;
+  color: #1b6ca8; font-weight: 600; font-size: 0.9rem;
+}
+.btn-view:hover { background: #eaf3fa; }
+
+.detail-back { display: inline-block; margin-bottom: 12px; color: #1b6ca8; text-decoration: none; font-size: 0.9rem; }
+.detail-back:hover { text-decoration: underline; }
+.detail-title { font-size: 1.2rem; color: #0f4c75; margin-bottom: 12px; }
+.table-scroll { overflow-x: auto; }
+.detail-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
+.detail-table th, .detail-table td { border: 1px solid #d5dbe2; padding: 10px; text-align: left; vertical-align: middle; }
+.detail-table th { background: #eaf3fa; color: #0f4c75; }
+.detail-image-cell { text-align: center; font-size: 2rem; }
+.detail-image { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.detail-write { max-width: 220px; margin-top: 14px; }
+
+.reviews-title { text-align: center; margin: 28px 0 12px; color: #0f4c75; }
+.review-block { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+.review-block p { margin: 4px 0; font-size: 0.92rem; }
+.review-user { font-weight: 700; }
+.stars { color: #f5a623; letter-spacing: 2px; }
+.note { color: #777; font-style: italic; margin-top: 10px; }
+.empty { color: #777; font-size: 0.9rem; }
+
+.comments { margin-top: 12px; border-top: 1px solid #e8ecf0; padding-top: 10px; }
+.comment { background: #f4f7fb; border-left: 3px solid #1b6ca8; border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+.comment p { font-size: 0.9rem; margin: 4px 0; }
+.comment-date { color: #888; font-size: 0.78rem; margin-left: 8px; }
+.comment-actions { display: flex; gap: 12px; }
+.btn-link { background: none; border: none; color: #1b6ca8; cursor: pointer; font-size: 0.82rem; padding: 0; }
+.btn-link:hover { text-decoration: underline; }
+.btn-link.danger { color: #c0392b; }
+
+.comment-form { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.comment-form textarea { width: 100%; min-height: 60px; padding: 8px; border: 1.5px solid #ddd; border-radius: 8px; font-family: inherit; resize: vertical; }
+.btn-small { background: #1b6ca8; color: #fff; border: none; padding: 6px 16px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
+.btn-small:hover { background: #0f4c75; }
+.form-error { color: #b3261e; font-size: 0.82rem; }
